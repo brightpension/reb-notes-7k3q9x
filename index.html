@@ -123,14 +123,18 @@ h4{font-size:15px;margin:0;font-weight:700;line-height:1.5}
 
 .hero{display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:32px}.trk{width:320px;flex:none;overflow:visible}
 .trk .go{animation:drv .9s cubic-bezier(.2,.8,.3,1) both}.trk .wd{animation:fadein .5s .6s both}@keyframes drv{from{transform:translateX(-46px)}}@keyframes fadein{from{opacity:0}}
-.now1{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:28px;width:100%;margin-top:14px;padding:22px 24px;text-align:left;background:var(--acs)}.now1 small{display:block;font-size:14px;font-weight:600;color:var(--act)}.now1 span{flex:1;min-width:0}.now1 strong{display:block;color:var(--tx);margin:4px 0 0;font-size:24px;letter-spacing:-.035em}.now1 p{margin:0;flex:0 0 340px;font-size:14.5px;line-height:1.6;color:var(--tx2);text-wrap:pretty}
 @media(max-width:1000px){.trk{width:230px}}
-@media(max-width:640px){.hero{display:block}.trk{width:176px;display:block;margin:0 0 14px -4px}.now1{display:block;padding:18px 20px;margin-top:10px}.now1 strong{font-size:21px}.now1 p{margin-top:6px;font-size:13.5px}}
+@media(max-width:640px){.hero{display:block}.trk{width:176px;display:block;margin:0 0 14px -4px}}
 @media(max-width:400px){.sr{flex-basis:80px;min-width:0}}
 @media(max-width:350px){.br{font-size:15.5px;gap:6px;margin-right:auto}.sr{flex-basis:70px;min-width:0}}
 @media(prefers-reduced-motion:reduce){.trk *{animation:none!important}}
 
-.card.now1:hover{background:var(--acs)}button,a,summary,input{-webkit-tap-highlight-color:transparent}button,summary{touch-action:manipulation}
+button,a,summary,input{-webkit-tap-highlight-color:transparent}button,summary{touch-action:manipulation}
+
+.cards.g5{grid-template-columns:repeat(5,minmax(0,1fr))}.g5 .c2{padding:22px 20px 20px}.g5 .c2 strong{font-size:25px}
+@media(max-width:1000px){.cards.g5{grid-template-columns:repeat(2,minmax(0,1fr))}.g5 .c2:last-child{grid-column:1/-1}}
+@media(max-width:640px){.g5 .c2{padding:18px 18px 16px}.g5 .c2 strong{font-size:22px}}
+@media(max-width:350px){.cards.g5{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <header><button class="br" data-go="home" aria-label="홈으로"><svg viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="7" fill="var(--ac)"/><path d="M5 14.2V9.4L11 5l6 4.4V14.2z" fill="#fff" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><rect x="9.4" y="10" width="3.2" height="4.2" rx=".6" fill="#ff7a1a"/><circle cx="7.3" cy="16.2" r="2" fill="#fff" stroke="#3182f6" stroke-width="1.2"/><circle cx="14.7" cy="16.2" r="2" fill="#fff" stroke="#3182f6" stroke-width="1.2"/></svg><span>부모님 이사 대작전</span></button><nav id="nav" aria-label="메뉴"></nav>
 <div class="sr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.7"/><path d="m10.7 10.7 3 3"/></svg><input id="q" type="text" placeholder="단지·지역 검색" aria-label="단지나 지역 검색" autocomplete="off"><div id="qs"></div></div>
@@ -238,11 +242,12 @@ V.home=()=>{
  const pk=[...L.press.items].sort((a,b)=>a.m.pk-b.m.pk).slice(0,5),py=L.press.items.filter(x=>x.m.py).sort((a,b)=>a.m.py-b.m.py).slice(0,5),mv=L.land.items.filter(x=>x.m.mv).sort((a,b)=>a.m.mv-b.m.mv||b.m.ld-a.m.ld).slice(0,5);
  const card=(v,t,h,s,r)=>`<button class="card" data-go="${v}"><small>${t}</small><strong>${h}</strong><span>${s}</span>${r||''}</button>`;
  return `<div class="hero"><svg class="trk" viewBox="0 0 320 178" aria-hidden="true"><path d="M8 160h304" stroke="var(--ln)" stroke-width="3" stroke-linecap="round"/><g class="wd" stroke="var(--barn)" stroke-width="5" stroke-linecap="round"><path d="M10 84h26M2 104h20M14 124h16"/></g><g class="go"><path d="M176 126c-2-20 4-30 4-44" stroke="#8a5a34" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="180" cy="72" r="19" fill="#2fb57c"/><circle cx="191" cy="86" r="12" fill="#25a06c"/><rect x="66" y="66" width="92" height="62" rx="4" fill="#fff"/><path d="M54 70 112 24l58 46z" fill="var(--own)" stroke="var(--own)" stroke-width="7" stroke-linejoin="round"/><rect x="132" y="24" width="13" height="24" rx="2" fill="#c94a00"/><rect x="80" y="82" width="24" height="22" rx="3" fill="#ffd86b"/><path d="M92 82v22M80 93h24" stroke="#fff" stroke-width="3"/><path d="M120 128V96a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v32z" fill="#3b6fe0"/><circle cx="139" cy="111" r="2" fill="#fff"/><rect x="46" y="126" width="164" height="14" rx="5" fill="#26344f"/><path d="M212 140V86a10 10 0 0 1 10-10h28a12 12 0 0 1 10 6l17 25 11 5a10 10 0 0 1 6 9v13a6 6 0 0 1-6 6z" fill="var(--ac)"/><path d="M228 90h20a4 4 0 0 1 3 2l10 16h-33z" fill="#dcecff"/><rect x="282" y="120" width="12" height="8" rx="3" fill="#ffd86b"/><circle cx="84" cy="143" r="16" fill="#26344f"/><circle cx="84" cy="143" r="6.5" fill="#dfe5ee"/><circle cx="184" cy="143" r="16" fill="#26344f"/><circle cx="184" cy="143" r="6.5" fill="#dfe5ee"/><circle cx="258" cy="143" r="16" fill="#26344f"/><circle cx="258" cy="143" r="6.5" fill="#dfe5ee"/></g></svg><div><h2>25억 안팎이면<br> 어디를 볼 수 있을까요</h2><p>방배를 먼저, 그다음 이촌과 반포를 모았어요. 실거래와 사업 단계는 2026년 12월 24일 기준이에요.</p></div></div>`+
- grp('방배','재건축과 재개발 네 곳',[
+ grp('방배','재건축과 재개발 네 곳, 새 아파트 한 곳',[
  cd('im','방배 임광1·2차','25억','84㎡ 최근 실거래. 대지지분이 약 18평으로 커요',0,'구역지정 전'),
  cd('bb','방배13구역','매물 17건','12월 22일 기준이에요. 2031년 6월 공사 완료 예정',5,'착공'),
  cd('hyo','방배 대우효령','약 29억','84형 예상 총 투자. 입주는 2037~38년 이후',0,'추진위, 구역지정 전'),
- cd('b9','방배977','202세대','조합원 자격이 넘어오는지 확인이 먼저예요',2,'통합심의 중')],'g4')+'<button class="card now1" data-go="gz"><span><small>기다리지 않고 바로 들어간다면</small><strong>방배그랑자이 59㎡ 26억</strong></span><p>2021년에 지은 새 아파트예요. 세금과 중개보수까지 약 27억이 필요해요.</p></button>'+spot()+
+ cd('b9','방배977','202세대','조합원 자격이 넘어오는지 확인이 먼저예요',2,'통합심의 중'),
+ cd('gz','방배그랑자이','26억','59㎡ 최근 실거래. 2021년에 지어 바로 들어갈 수 있어요',6,'입주 완료')],'g5')+spot()+
  grp('이촌','리모델링 세 곳, 59㎡ 최근 실거래',[
  cd('ig','이촌강촌','24억','2027년 하반기 이주가 목표예요',3,'사업계획승인'),
  cd('ik','이촌코오롱','23.6억','용산공원 쪽 조망이 강점이에요',2,'건축심의 중'),
