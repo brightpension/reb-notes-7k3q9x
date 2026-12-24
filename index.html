@@ -26,7 +26,7 @@ nav button:hover{background:var(--fill2)}nav button[aria-current=page]{color:var
 main{max-width:1328px;margin:0 auto;padding:0 24px}
 footer{max-width:1328px;margin:0 auto;padding:10px 32px 48px;font-size:12.5px;color:var(--tx3);line-height:1.7}
 .hd{padding:20px 8px 22px}h2{font-size:28px;line-height:1.36;letter-spacing:-.035em;font-weight:700;margin:0}.mb{display:none}
-.say{margin-top:8px;max-width:760px;color:var(--tx2);font-size:16px;line-height:1.65;text-wrap:pretty}.say b{color:var(--tx)}.say em{font-style:normal;font-weight:700;color:var(--ownt)}
+.say{margin-top:8px;color:var(--tx2);font-size:16px;line-height:1.65;text-wrap:pretty}.say b{color:var(--tx)}.say em{font-style:normal;font-weight:700;color:var(--ownt)}
 section{background:var(--pn);border-radius:20px;padding:24px 26px;margin-bottom:14px;min-width:0}
 h3{font-size:18px;font-weight:700;margin:0;letter-spacing:-.025em;line-height:1.45}.lead{padding:18px 8px 12px}
 .sub{margin:2px 0 14px;color:var(--tx3);font-size:13.5px;line-height:1.55}.sp{height:12px}
@@ -129,6 +129,8 @@ h4{font-size:15px;margin:0;font-weight:700;line-height:1.5}
 @media(max-width:400px){.sr{flex-basis:80px;min-width:0}}
 @media(max-width:350px){.br{font-size:15.5px;gap:6px;margin-right:auto}.sr{flex-basis:70px;min-width:0}}
 @media(prefers-reduced-motion:reduce){.trk *{animation:none!important}}
+@media(min-width:1001px){nav{margin:0 -6px;width:calc(100% + 12px)}nav button{padding:8px 6px;font-size:14px}}.hm{margin-top:20px}.ql button{display:flex;align-items:center;justify-content:space-between;gap:14px;width:calc(100% + 20px);margin:0 -10px;padding:11px 10px;border-radius:12px;text-align:left}.ql button:hover{background:var(--hv)}.ql span{font-size:15.5px;font-weight:600}.ql small{display:block;margin-top:2px;font-size:13px;font-weight:500;color:var(--tx3)}.ql b{font-size:16px;letter-spacing:-.03em;white-space:nowrap}
+.more{padding:16px 8px 26px}.more>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.more button{padding:10px 15px;border-radius:12px;background:var(--pn);font-size:14.5px;font-weight:600}.more button:hover{background:var(--hv)}
 </style></head><body>
 <header><button class="br" data-go="home" aria-label="홈으로"><svg viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="7" fill="var(--ac)"/><path d="M5 14.2V9.4L11 5l6 4.4V14.2z" fill="#fff" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><rect x="9.4" y="10" width="3.2" height="4.2" rx=".6" fill="#ff7a1a"/><circle cx="7.3" cy="16.2" r="2" fill="#fff" stroke="#3182f6" stroke-width="1.2"/><circle cx="14.7" cy="16.2" r="2" fill="#fff" stroke="#3182f6" stroke-width="1.2"/></svg><span>부모님 이사 대작전</span></button><nav id="nav" aria-label="메뉴"></nav>
 <div class="sr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.7"/><path d="m10.7 10.7 3 3"/></svg><input id="q" type="text" placeholder="단지·지역 검색" aria-label="단지나 지역 검색" autocomplete="off"><div id="qs"></div></div>
@@ -141,7 +143,7 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const TS='\u00a0',tdy=s=>{
  s=s.replace(/ · /g,TS+'· ').replace(/([^\u00a0\u2060])·/g,'$1\u2060·');
  const j=(re,f)=>{s=s.replace(re,f)};
- j(/(^|[\s(])(약|최대|최고|최소|평균|총|못|더|덜|두|세|네|한|첫|각|새|옆|거의|매우|가장|이때|그때|입주|계약) (?=[가-힣\d])/g,(m,a,b)=>a+b+TS);
+ j(/(^|[\s(])(약|최대|최고|최소|평균|총|못|안|더|덜|두|세|네|한|첫|각|새|옆|거의|매우|가장|이때|그때|입주|계약) (?=[가-힣\d])/g,(m,a,b)=>a+b+TS);
  j(/(\d년) (?=\d{1,2}월)/g,'$1'+TS);j(/(\d월) (?=\d{1,2}일)/g,'$1'+TS);j(/(\d월) (?=(초|중순|말)([^가-힣]|$))/g,'$1'+TS);
  j(/(\d대) (?=\d)/g,'$1'+TS);j(/(\d분의) (?=\d)/g,'$1'+TS);j(/(\d[만천억]) (?=(명|원|가구|세대|\d))/g,'$1'+TS);j(/(\d) (?=(개|명|곳|건|원|평|층|억|만))/g,'$1'+TS);
  j(/(\d[\d.,]*[가-힣㎡%]{0,3}) (?=(이상|이하|이내|안팎|미만|초과|정도|쯤|동안|안에|뒤|전|전에|때|중|남짓|기준)[은는이가을를도로]?([^가-힣]|$))/g,'$1'+TS);
@@ -150,11 +152,13 @@ const TS='\u00a0',tdy=s=>{
  j(/([^\s\u00a0]{1,6}) (?=[가-힣\d]{1,4}[요다]\.?(\s|$))/g,'$1'+TS);
  j(/([^\s\u00a0]{1,9}) (?=[^\s\u00a0]{1,3}\s*$)/g,'$1'+TS);
  /* 너무 길게 묶이면 앞쪽부터 풀어 좁은 칸에서 넘치지 않게 */
- const wd=x=>[...x].reduce((a,c)=>a+(/[가-힣㎡]/.test(c)?1:c=="\u2060"?0:.55),0);return s.split(' ').map(w=>{let h="";while(wd(w)>12&&w.includes(TS)){let c=[];for(let i=0;i<w.length;i++)if(w[i]==TS&&!/^[\d·]|^수[ \u00a0]|^(있|없)/.test(w.slice(i+1))&&!/(^|[\s\u00a0])(약|최대|최고|더|덜|못)$/.test(w.slice(0,i)))c.push(i);if(!c.length)c=[w.indexOf(TS)];const mid=w.length/2,i=c.reduce((a,b)=>Math.abs(b-mid)<Math.abs(a-mid)?b:a);h+=w.slice(0,i)+" ";w=w.slice(i+1)}return h+w}).join(' ').replace(/(\d)㎡/g,'$1\u2060㎡').replace(/㎡(?=[가-힣~])/g,'㎡\u2060')};/*W+h*/
+ const wd=x=>[...x].reduce((a,c)=>a+(/[가-힣㎡]/.test(c)?1:c=="\u2060"?0:.55),0);return s.split(' ').map(w=>{let h="";while(wd(w)>12&&w.includes(TS)){let c=[];for(let i=0;i<w.length;i++)if(w[i]==TS&&!/^[\d·]|^수[ \u00a0]|^(있|없)/.test(w.slice(i+1))&&!/(^|[\s\u00a0])(약|최대|최고|더|덜|못|안)$/.test(w.slice(0,i)))c.push(i);if(!c.length)c=[w.indexOf(TS)];const mid=w.length/2,i=c.reduce((a,b)=>Math.abs(b-mid)<Math.abs(a-mid)?b:a);h+=w.slice(0,i)+" ";w=w.slice(i+1)}return h+w}).join(' ').replace(/(\d)㎡/g,'$1\u2060㎡').replace(/㎡(?=[가-힣~])/g,'㎡\u2060')};/*W+h*/
 const tidy=r=>{if(!r)return;
  r.querySelectorAll('.nt,.sub,.inf small').forEach(e=>{if(e.children.length||e.dataset.t)return;e.dataset.t=1;const a=e.textContent.replace(/([요다]\.) +/g,'$1\n').split('\n');if(a.length>1){e.textContent='';a.forEach((x,i)=>{const n=document.createElement('span');n.className='sn';n.textContent=x+(i<a.length-1?' ':'');e.append(n)})}});
  const w=document.createTreeWalker(r,4);let n;while(n=w.nextNode()){if(n.data.indexOf(' ')<0&&n.data.indexOf('·')<0||/^(SCRIPT|STYLE|OPTION)$/.test(n.parentElement.tagName))continue;const t=tdy(n.data.replace(/\u2060·/g,'·'));if(t!==n.data)n.data=t}};
 const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/(\d)-(?=\d)/g,'$1\u2060-\u2060');
+/* 강조 문구는 한 줄에 들어가면 중간에 끊지 않기 */
+const keep=()=>$$('.say em').forEach(e=>{e.style.whiteSpace='nowrap';const p=e.parentElement;if(e.getBoundingClientRect().width>p.clientWidth-18)e.style.whiteSpace=''});
 const F=s=>{s=String(s??'').replace(/,/g,'').match(/-?\d+(\.\d+)?/);return s?+s[0]:null};
 const G=(p,t)=>D[p].g.find(g=>g.t.includes(t));
 const fx=(v,n)=>v==null?'-':v.toLocaleString('ko-KR',{minimumFractionDigits:n||0,maximumFractionDigits:n||0});
@@ -225,33 +229,23 @@ const BJ={84:[['방배그랑자이','2021년','b',33.75,'10월 14일 8층'],['�
  59:[['잠실엘스','2008년','j',26.8,'12월 12일 7층'],['방배그랑자이','2021년','b',26,'12월 12일 9층'],['방배아트자이','2018년','b',25.8,'10월 7일 2층'],['헬리오시티','2018년','j',24.5,'12월 8일 3층']]};
 const dots=(rows,lo,hi,tk)=>{const p=x=>(x-lo)/(hi-lo)*100;return `<div class="dp"><div class="dx" aria-hidden="true">${tk.map(t=>`<i style="left:${p(t)}%">${t}억</i>`).join('')}</div>${rows.map(x=>`<div class="dr1 ${x[2]}"><span><b>${x[0]}</b><small>${x[1]} · ${x[4]}</small></span><em>${tk.map(t=>`<u style="left:${p(t)}%"></u>`).join('')}<i style="left:${p(x[3])}%"></i></em><strong>${eok(x[3])}</strong></div>`).join('')}</div>`};
 const lgBJ='<p class="lgb"><span class="b"><i></i>방배</span><span class="j"><i></i>잠실·송파</span></p>';
-const spot=()=>`<section class="spot"><div class="st1"><small>방배와 잠실, 84㎡ 비교</small><h3>잠실이라고<br> 더 싸지 않아요</h3><p>2008년에 지은 잠실엘스는 11~12월에 31억에서 33.4억, 2013년에 지은 방배롯데캐슬아르떼는 11월에 30.5억에서 31억에 거래됐어요. 잠실을 고르려면 가격 말고 확실한 이유가 있어야 해요.</p><button class="go1" data-go="cp">잠실을 고를 이유 따져보기</button></div><div>${lgBJ}${dots(BJ[84],27,35,[28,30,32,34])}</div></section>`;
 const SG=['구역지정','조합설립','심의','사업시행','이주','착공','입주'];
 const cd=(v,t,h,s,n,l)=>`<button class="card c2" data-go="${v}"><small>${t}</small><strong>${h}</strong><span>${s}</span><div class="pg" role="img" aria-label="진행 단계: ${l}"><div>${SG.map((_,i)=>`<i class="${i<n?'ok':i==n?'now':''}"></i>`).join('')}</div><em>${l}</em></div></button>`;
 const grp=(t,s,c,k)=>`<div class="gh"><h3>${t}</h3><p>${s}</p></div><div class="cards ${k}">${c.join('')}</div>`;
 const YR=[['gz','방배그랑자이',2027,'바로','2021년 준공'],['b4','반포124',2027.95,'2027년 12월','공고문'],['bb','방배13구역',2031.45,'2031년 6월','공사 완료 예정'],['ig','이촌강촌',2031.5,'2031년','준공 목표'],['b9','방배977',2031.5,'2031년쯤','추정'],['jy','자양7구역',2033.5,'2033년 이후','추정'],['im','방배 임광1·2차',2036.9,'10년 이상','구역지정 전'],['hyo','방배 대우효령',2037.5,'2037~38년 이후','추정'],['ms','여의도 미성',2038.5,'2038년','재개발닷컴 예상']];
 const years=()=>{const p=y=>(y-2027)/(2039-2027)*100;return `<section class="yr"><h3>언제 들어가 살 수 있을까요</h3><p class="sub">빠른 순서예요. 대부분 목표나 추정이라 늦어질 수 있어요.</p>${YR.map(x=>`<button data-go="${x[0]}"><span>${x[1]}</span><em><i style="width:${Math.max(3,p(x[2]))}%"></i></em><b>${x[3]}<small>${x[4]}</small></b></button>`).join('')}${nt('이촌코오롱과 이촌한가람은 공식 일정이 없어서 뺐어요.')}</section>`};
+const ql=a=>'<div class="ql">'+a.map(x=>`<button data-go="${x[0]}"><span>${x[1]}<small>${x[2]}</small></span><b>${x[3]}</b></button>`).join('')+'</div>';
 const V={};
 V.home=()=>{
- const pk=[...L.press.items].sort((a,b)=>a.m.pk-b.m.pk).slice(0,5),py=L.press.items.filter(x=>x.m.py).sort((a,b)=>a.m.py-b.m.py).slice(0,5),mv=L.land.items.filter(x=>x.m.mv).sort((a,b)=>a.m.mv-b.m.mv||b.m.ld-a.m.ld).slice(0,5);
- const card=(v,t,h,s,r)=>`<button class="card" data-go="${v}"><small>${t}</small><strong>${h}</strong><span>${s}</span>${r||''}</button>`;
  return `<div class="hero"><svg class="trk" viewBox="0 0 320 178" aria-hidden="true"><path d="M8 160h304" stroke="var(--ln)" stroke-width="3" stroke-linecap="round"/><g class="wd" stroke="var(--barn)" stroke-width="5" stroke-linecap="round"><path d="M10 84h26M2 104h20M14 124h16"/></g><g class="go"><path d="M176 126c-2-20 4-30 4-44" stroke="#8a5a34" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="180" cy="72" r="19" fill="#2fb57c"/><circle cx="191" cy="86" r="12" fill="#25a06c"/><rect x="66" y="66" width="92" height="62" rx="4" fill="#fff"/><path d="M54 70 112 24l58 46z" fill="var(--own)" stroke="var(--own)" stroke-width="7" stroke-linejoin="round"/><rect x="132" y="24" width="13" height="24" rx="2" fill="#c94a00"/><rect x="80" y="82" width="24" height="22" rx="3" fill="#ffd86b"/><path d="M92 82v22M80 93h24" stroke="#fff" stroke-width="3"/><path d="M120 128V96a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v32z" fill="#3b6fe0"/><circle cx="139" cy="111" r="2" fill="#fff"/><rect x="46" y="126" width="164" height="14" rx="5" fill="#26344f"/><path d="M212 140V86a10 10 0 0 1 10-10h28a12 12 0 0 1 10 6l17 25 11 5a10 10 0 0 1 6 9v13a6 6 0 0 1-6 6z" fill="var(--ac)"/><path d="M228 90h20a4 4 0 0 1 3 2l10 16h-33z" fill="#dcecff"/><rect x="282" y="120" width="12" height="8" rx="3" fill="#ffd86b"/><circle cx="84" cy="143" r="16" fill="#26344f"/><circle cx="84" cy="143" r="6.5" fill="#dfe5ee"/><circle cx="184" cy="143" r="16" fill="#26344f"/><circle cx="184" cy="143" r="6.5" fill="#dfe5ee"/><circle cx="258" cy="143" r="16" fill="#26344f"/><circle cx="258" cy="143" r="6.5" fill="#dfe5ee"/></g></svg><div><h2>25억 안팎이면<br> 어디를 볼 수 있을까요</h2><p>방배를 먼저, 그다음 이촌과 반포를 모았어요. 실거래와 사업 단계는 2026년 12월 24일 기준이에요.</p></div></div>`+
  grp('방배','재건축과 재개발 네 곳',[
  cd('im','방배 임광1·2차','25억','84㎡ 최근 실거래. 대지지분이 약 18평으로 커요',0,'구역지정 전'),
  cd('bb','방배13구역','매물 17건','12월 22일 기준이에요. 2031년 6월 공사 완료 예정',5,'착공'),
  cd('hyo','방배 대우효령','약 29억','84형 예상 총 투자. 입주는 2037~38년 이후',0,'추진위, 구역지정 전'),
- cd('b9','방배977','202세대','조합원 자격이 넘어오는지 확인이 먼저예요',2,'통합심의 중')],'g4')+'<button class="card now1" data-go="gz"><span><small>기다리지 않고 바로 들어간다면</small><strong>방배그랑자이 59㎡ 26억</strong></span><p>2021년에 지은 새 아파트예요. 세금과 중개보수까지 약 27억이 필요해요.</p></button>'+spot()+
- grp('이촌','리모델링 세 곳, 59㎡ 최근 실거래',[
- cd('ig','이촌강촌','24억','2027년 하반기 이주가 목표예요',3,'사업계획승인'),
- cd('ik','이촌코오롱','23.6억','용산공원 쪽 조망이 강점이에요',2,'건축심의 중'),
- cd('ih','이촌한가람','23.45억','2,000세대가 넘고 거래가 활발해요',2,'건축심의 접수')],'g3')+
- grp('반포와 그 밖','청약, 재건축, 리모델링',[
- cd('b4','디에이치 반포124','1월 5일 1순위','84B 최고 34.8억. 1주택자도 가능한 물량은 약 66가구',5,'공사 중, 청약'),
- cd('jy','자양7구역','1,065세대','12월 16일 서울시 심의를 통과했어요',2,'정비계획 심의 통과'),
- cd('ms','여의도 미성','27.15억','92㎡ 최근 실거래. 여의도역이 걸어서 1~2분',0,'구역지정 전'),
- cd('ban','반포푸르지오','29.9억','84㎡ 최근 실거래(8월). 리모델링이에요',1,'시공사 선정')],'g4')+years()+'<h3 class="lead">순위로 보기</h3>'+`<div class="tri">${sec('고점보다 많이 내린 곳','3년 최고가 대비 최근 실거래',rk(pk.map(x=>({i:x.i,g:x.g,n:x.n,s:x.det[0][2],v:L.press.ms[0].f(x.m.pk),w:eok(x.m.pr),c:'dn'})),'press'))}${sec('땅값으로 보면 싼 곳','대지지분 1평당 실거래가',rk(py.map(x=>({i:x.i,g:x.g,n:x.n,s:'평균 '+x.m.ld+'평',v:x.m.py.toFixed(2)+'억',w:eok(x.m.pr)})),'press'))}${sec('입주가 빠른 곳','재개발닷컴 예상 입주 연도',rk(mv.map(x=>({i:x.i,g:x.g,n:x.n,s:x.s,v:x.m.mv+'년',w:x.m.ld.toFixed(1)+'평'})),'land'))}</div>`+
- '<h3 class="lead">비교 기준 잡기</h3><div class="cards six">'+
- card('press','눌림 후보',P6.length+'개 평형','고점 대비 하락과 지분 평당가')+card('danji','25억 단지',P3.length+'개 평형','지역별 25억 근처 아파트')+card('gu','지역 시세',P4.length+'곳','평당가와 거래량')+card('land','대지지분',P8.length+'곳','평균 대지지분과 예상 입주')+card('cp','단지 비교','방배와 잠실','임광·미성, 방배977·이촌·자양7도 있어요')+card('lim','임실장 기준','9가지','재건축을 고르는 순서')+'</div>'};
+ cd('b9','방배977','202세대','조합원 자격이 넘어오는지 확인이 먼저예요',2,'통합심의 중')],'g4')+'<button class="card now1" data-go="gz"><span><small>기다리지 않고 바로 들어간다면</small><strong>방배그랑자이 59㎡ 26억</strong></span><p>2021년에 지은 새 아파트예요. 세금과 중개보수까지 약 27억이 필요해요.</p></button>'+
+ '<div class="two hm">'+sec('이촌','리모델링, 59㎡ 최근 실거래',ql([['ig','이촌강촌','사업계획승인','24억'],['ik','이촌코오롱','건축심의 중','23.6억'],['ih','이촌한가람','건축심의 접수','23.45억']]))+
+ sec('반포와 그 밖','단지마다 평형이 달라요',ql([['b4','디에이치 반포124','1월 5일 1순위 청약','84B 최고 34.8억'],['jy','자양7구역','정비계획 심의 통과','1,065세대'],['ms','여의도 미성','구역지정 전','92㎡ 27.15억'],['ban','반포푸르지오','리모델링, 시공사 선정','84㎡ 29.9억 (8월)']]))+'</div>'+
+ '<div class="more"><h3>더 비교해 보기</h3><div>'+[['cp','방배와 잠실 비교'],['press','많이 내린 곳'],['danji','25억 단지'],['gu','지역 시세'],['land','대지지분'],['lim','임실장 기준']].map(x=>'<button data-go="'+x[0]+'">'+x[1]+'</button>').join('')+'</div></div>'};
 V.hyo=()=>{const b=G(0,'1.'),p=G(0,'2.'),t=G(0,'3.'),s=G(0,'4.'),r=G(0,'5.'),c=G(0,'6.'),n=G(0,'7.');
  const good=r.rows.filter(x=>x[0]=='좋은 점').map(x=>x[1]),bad=r.rows.filter(x=>x[0]!='좋은 점').map(x=>x[1]);
  return say('방배 대우효령은<br class="mb"> 상가 합의가 관건이에요','방배역이 가깝고 남향이라 살면서 기다리기는 좋아요. 다만 <em>상가 소유자가 27% 이상</em>이라 조합설립 일정이 불확실해요.')+
@@ -340,7 +334,7 @@ V.ih=()=>say('이촌한가람은 규모가 가장 크고<br class="mb"> 59㎡ �
 V.cp=()=>{const A='여의도 미성',B='방배 임광1,2차',vs=(l,x,y,u,mx,s)=>`<div class="vs"><span>${l}</span><div><b>${x}${u}</b><em><i style="width:${x/mx*100}%"></i></em></div><div><b>${y}${u}</b><em><i class="o" style="width:${y/mx*100}%"></i></em></div>${s?`<small>${s}</small>`:''}</div>`;
  return say('방배와 잠실,<br class="mb"> 같은 돈이면 어디일까요','지금 가격으로는 방배가 먼저예요. 잠실은 <em>새 84㎡를 더 싸게 확보할 수 있을 때</em> 고를 이유가 생겨요. 제 의견이에요.')+
  '<div class="two">'+sec('84㎡ 실거래','단지마다 가장 최근 거래예요',lgBJ+dots(BJ[84],27,35,[28,30,32,34])+nt('한 건씩만 보면 층에 따라 달라 보여요. 잠실엘스는 11월에 31억에서 32.8억 사이였고, 방배아트자이 28억은 7월 1층 거래라 지금 시세보다 낮을 수 있어요.'))+'<div class="col">'+sec('59㎡ 실거래','25억에 가까운 평형이에요',lgBJ+dots(BJ[59],24,28,[24,25,26,27,28]))+sec('25억 안팎으로 살 수 있는 것','',info([['방배 새 아파트','방배그랑자이 59㎡ 26억','2021년 준공, 바로 들어가 살 수 있어요'],['방배 재건축','임광1·2차 84㎡ 25억','살면서 기다릴 수 있지만 입주까지 10년 이상이에요'],['송파 새 아파트','헬리오시티 59㎡ 24.5억','방배보다 1.5억 싸지만 3층 거래예요'],['잠실 재건축','잠실우성4차 96㎡ 25억','관리처분인가를 받았어요. 이주 단지라 공사 중에 살 집이 따로 필요해요']]))+'</div></div>'+
- sec('잠실을 고를 이유가 되려면','잠실에서 눈여겨볼 곳은 잠실우성4차예요. 네 가지를 확인해야 해요','<div class="why">'+[['총액이 확실히 낮을 것','매매가에 분담금을 더한 돈이 방배 84㎡ 실거래(28억에서 33.75억)보다 낮아야 해요. 평형별 분담금은 공개 자료에서 찾지 못했어요.','미확인','wn'],['조합원 자격이 넘어올 것','조합설립 뒤라 10년 보유, 5년 거주 같은 예외 매물만 가능해요. 아니면 새 집 대신 현금을 받게 돼요.','매물별 확인','wn'],['입주가 빠를 것','2027년 초 철거, 2028년 1월 착공이 목표이고 입주는 2032년쯤으로 예상돼요. 임광보다 훨씬 빨라요.','유리','ok'],['동네가 실제로 바뀔 것','잠실운동장 전시장과 돔구장이 2027년 상반기 착공, 2032년 준공 목표예요. 아직 착공 전이에요.','진행 중','']].map((x,i)=>'<div><i class="num">'+(i+1)+'</i><h4>'+x[0]+'</h4><p>'+x[1]+'</p><span class="tg '+x[3]+'">'+x[2]+'</span></div>').join('')+'</div>')+
+ sec('잠실을 고를 이유가 되려면','잠실에서 눈여겨볼 곳은 잠실우성4차예요. 네 가지를 확인해야 해요','<div class="why">'+[['총액이 확실히 낮을 것','매매가에 분담금을 더한 돈이 방배 84㎡ 실거래(28억에서 33.75억)보다 낮아야 해요. 평형별 분담금은 공개 자료에서 찾지 못했어요.','미확인','wn'],['조합원 자격이 넘어올 것','조합설립 뒤라 10년 보유, 5년 거주 같은 예외 매물만 가능해요. 아니면 새 집 대신 현금을 받게 돼요.','매물별 확인','wn'],['입주가 빠를 것','2027년 초 철거, 2028년 1월 착공이 목표이고 입주는 2032년쯤으로 예상돼요. 임광보다 훨씬 빨라요.','유리','ok'],['동네가 실제로 바뀔 것','잠실운동장 전시장과 돔구장이 2027년 상반기 착공, 2032년 준공 목표예요. 아직 착공 전이에요.','진행 중','']].map((x,i)=>'<div><i class="num">'+(i+1)+'</i><h4>'+x[0]+'</h4><p>'+x[1]+'</p><span class="tg '+x[3]+'">'+x[2]+'</span></div>').join('')+'</div>')+years()+
  '<p class="src">실거래는 네이버 부동산 2026년 12월 24일 조회예요. 층과 동에 따라 가격 차이가 커요. 출처: '+[['잠실우성4차 단계·일정 (아공맵)','https://www.agongmap.co.kr/danji/jamsil-woosung4'],['49층 심의 통과 (이데일리)','https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02961846645613576'],['잠실운동장 개발 (서울경제)','https://www.sedaily.com/article/20107780']].map(x=>'<a href="'+x[1]+'" target="_blank" rel="noopener">'+x[0]+'</a>').join(' · ')+'</p><h3 class="lead">비슷한 단지끼리 맞대보기</h3>'+
  sec('방배 임광 vs 여의도 미성','둘 다 정비구역 지정 전이에요',`<div class="vsh"><span><i></i>${B}</span><span><i class="o"></i>${A}</span></div>`+vs('최근 실거래',25,27.15,'억',30,'임광 35평 8월 10일, 미성 26평 6월 6일')+vs('그 평형의 대지지분',18,10.8,'평',25,'약')+vs('단지 평균 대지지분',22.8,21.1,'평',25)+vs('세대수',418,577,'세대',600))+
  sec('임광과 미성 조건 비교','10월 25일 조사, 단계와 규제는 12월 24일 갱신',cmp([MA.hd[0],MA.hd[2],MA.hd[1]],MA.rows.map(r=>[r[0],r[2],r[1]])))+
@@ -390,7 +384,7 @@ const N=[['home','홈'],['im','임광1·2차'],['bb','방배13'],['hyo','대우�
 let cur='';
 function render(){const h=new URLSearchParams(location.hash.slice(1)),hv=OLD[h.get('v')]||h.get('v'),v=V[hv]?hv:'home',i=h.get('i');uid=0;
  if(L[v]&&i!=null){const s=S[v]??={m:0,f:'',i:null};s.i=+i;s.f='';if(!L[v].items[+i])s.i=null}
- cur=v;$('#v').innerHTML=V[v]();tidy($('#v'));tidy($('footer'));document.title=(v=='home'?'':N.find(n=>n[0]==v)[1]+' | ')+'부모님 이사 대작전';$('#q').placeholder=innerWidth<=430?'검색':'단지·지역 검색';
+ cur=v;$('#v').innerHTML=V[v]();tidy($('#v'));tidy($('footer'));keep();document.title=(v=='home'?'':N.find(n=>n[0]==v)[1]+' | ')+'부모님 이사 대작전';$('#q').placeholder=innerWidth<=430?'검색':'단지·지역 검색';
  $('#nav').innerHTML=N.map(n=>`${n[0]=='press'?'<i class="dv"></i>':''}<button data-go="${n[0]}"${n[0]==v?' aria-current="page"':''}>${n[1]}</button>`).join('');
  const b=$('#nav [aria-current]');$('#nav').scrollLeft=b.offsetLeft-($('#nav').clientWidth-b.offsetWidth)/2;
  scrollTo(0,0);const o=$('.it.on');if(i!=null&&o&&innerWidth<=1000)scrollTo(0,o.getBoundingClientRect().top+scrollY-$('header').offsetHeight-8)}
@@ -407,6 +401,6 @@ const IX=[...Object.keys(L).flatMap(v=>L[v].items.map(x=>({v,i:x.i,n:x.n,g:x.g,w
 const nz=s=>s.replace(/\s/g,'').toLowerCase();
 $('#q').addEventListener('input',e=>{const q=nz(e.target.value),r=q?IX.filter(x=>nz(x.n+x.g).includes(q)).sort((x,y)=>(y.top||0)-(x.top||0)).slice(0,9):[];$('#qs').innerHTML=r.length?r.map(x=>`<button data-go="${x.v}"${x.i!=null?` data-i="${x.i}"`:''}>${bd(x.g)}<span>${E(x.n)}</span><small>${x.w}</small></button>`).join(''):'<p class="mu">찾는 단지가 없어요</p>';$('#qs').classList.toggle('on',!!q)});
 $('#q').addEventListener('keydown',e=>{if(e.key=='Enter')$('#qs button')?.click();if(e.key=='Escape')$('#qs').classList.remove('on')});
-addEventListener('hashchange',render);let lw=innerWidth>1000;addEventListener('resize',()=>{if((innerWidth>1000)!==lw){lw=!lw;if(L[cur])relist()}});
+addEventListener('hashchange',render);let lw=innerWidth>1000;document.fonts?.ready.then(keep);addEventListener('resize',()=>{keep();if((innerWidth>1000)!==lw){lw=!lw;if(L[cur])relist()}});
 render();
 </script></body></html>
